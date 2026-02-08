@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Rate Page</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    .star { font-size: 30px; color: gray; cursor: pointer; }
+    .selected { color: gold; }
+    button { margin-top: 20px; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h2>Rate the Mountain Content</h2>
+  <p>Click on a star to give your rating.</p>
+
+  <div id="stars">
+    <span class="star">&#9733;</span>
+    <span class="star">&#9733;</span>
+    <span class="star">&#9733;</span>
+    <span class="star">&#9733;</span>
+    <span class="star">&#9733;</span>
+  </div>
+
+  <button onclick="window.location.href='index.html'">Back to Home</button>
+
+  <script>
+    $(document).ready(function() {
+      $(".star").click(function() {
+        var rating = $(this).index() + 1;
+        $(".star").removeClass("selected");
+        $(".star:lt(" + rating + ")").addClass("selected");
+        alert("You rated this page: " + rating + " star(s)");
+        window.location.href = "index.html";
+      });
+    });
+  </script>
+</body>
+</html>
